@@ -1,0 +1,50 @@
+/* Цвета меняются здесь. --accent — единственный акцентный цвет. */
+:root {
+  color-scheme: light dark;
+  --accent: #2f6f5e;
+  --on-accent: #ffffff;
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --text: #1d1d1b;
+  --muted: #62625e;
+  --line: #d8d8d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #7cc7b0;
+    --on-accent: #10201b;
+    --bg: #171817;
+    --card: #222422;
+    --text: #ececea;
+    --muted: #a5a7a3;
+    --line: #3a3d3a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0 0 24px; }
+form, .filters, li { display: flex; gap: 8px; }
+input[type="text"] { flex: 1; min-width: 0; }
+input[type="text"], button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary, [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.filters { margin: 16px 0; flex-wrap: wrap; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { align-items: center; margin-bottom: 8px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+label { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 8px; }
+label span { overflow-wrap: anywhere; }
+input[type="checkbox"] { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+.done span { text-decoration: line-through; color: var(--muted); }
+.muted { color: var(--muted); }
+.warning { padding: 16px; border: 2px solid var(--accent); border-radius: 8px; }

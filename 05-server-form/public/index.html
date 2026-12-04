@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Оставить заявку</h1>
+    {{notice}}
+    <form method="post" action="/api/applications">
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" maxlength="100" value="{{name}}" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="254" value="{{email}}" autocomplete="email" required>
+      <label for="message">Сообщение (до 1000 знаков)</label>
+      <textarea id="message" name="message" rows="6" maxlength="1000" required>{{message}}</textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </main>
+</body>
+</html>

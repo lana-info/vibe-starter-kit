@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои дела</title>
+  <meta name="theme-color" content="#2f6f5e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Мои дела</h1>
+    <p id="warning" class="warning" role="alert" hidden></p>
+    <form id="form">
+      <input id="input" type="text" placeholder="Что нужно сделать?" aria-label="Новое дело" autocomplete="off" required>
+      <button type="submit" class="primary">Добавить</button>
+    </form>
+    <div class="filters" role="group" aria-label="Фильтр">
+      <button type="button" data-filter="all">Все</button>
+      <button type="button" data-filter="active">Активные</button>
+      <button type="button" data-filter="done">Готовые</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" class="muted">Здесь пока пусто.</p>
+    <p id="counter" class="muted" aria-live="polite"></p>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

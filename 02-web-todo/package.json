@@ -1,0 +1,5 @@
+{
+  "name": "moi-dela",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
